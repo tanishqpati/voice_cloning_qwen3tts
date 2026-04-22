@@ -1,0 +1,6 @@
+torch>=2.3
+numpy<2
+soundfile
+gradio>=4.44
+qwen-tts
+huggingface-hub
