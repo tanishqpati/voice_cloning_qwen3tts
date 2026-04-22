@@ -107,7 +107,6 @@ with gr.Blocks(title="Qwen3-TTS Voice Cloning (local)") as demo:
     out_audio = gr.Audio(
         label="Cloned output",
         type="numpy",
-        show_download_button=True,
         autoplay=True,
     )
 
