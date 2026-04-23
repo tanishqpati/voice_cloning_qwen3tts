@@ -7,11 +7,22 @@ and the app generates speech in the cloned voice — 100% offline.
 ## Hardware
 
 - Apple Silicon (M1/M2/M3/M4) via **PyTorch MPS**, or NVIDIA CUDA, or CPU fallback.
-- Default model is `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (~3.5 GB download). Tight on 16 GB
-  Macs — if you hit OOM/swap, switch to the 0.6B variant:
-  ```bash
-  export QWEN3_TTS_MODEL=Qwen/Qwen3-TTS-12Hz-0.6B-Base
-  ```
+
+## Switching model size
+
+Default is **0.6B** (~1.3 GB, fast on 16 GB M1). Edit `config.py`:
+
+```python
+ACTIVE_MODEL = "0.6b"   # or "1.7b"
+```
+
+Or override per-run without editing:
+
+```bash
+QWEN3_TTS_MODEL=Qwen/Qwen3-TTS-12Hz-1.7B-Base python app.py
+```
+
+Use **1.7b** for higher quality when you have ≥24 GB RAM or CUDA.
 
 ## Setup
 
